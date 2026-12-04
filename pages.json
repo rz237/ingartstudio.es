@@ -1932,18 +1932,18 @@
    },
    "h1": {
     "es": "Clases de cerámica y arte decorativo en Benicàssim",
-    "en": "Ceramic and decorative art classes in Benicàssim",
+    "en": "Pottery, ceramic and decorative art classes in Benicàssim",
     "ru": "Уроки керамики и декоративного искусства в Benicàssim"
    },
    "title": {
     "es": "Clases de cerámica y arte decorativo en Benicàssim | IngArt Studio",
-    "en": "Ceramic and decorative art classes in Benicàssim | IngArt Studio",
+    "en": "Pottery and ceramic classes in Benicàssim | IngArt Studio",
     "ru": "Уроки керамики и декоративного искусства в Benicàssim | IngArt Studio"
    },
    "desc": {
-    "es": "Clases de cerámica, mosaico, pirografía y pintura con Inga Burina en su estudio de Benicàssim. Para niños y adultos, desde cero. Verano 2026 desde 25 €.",
-    "en": "Ceramic, mosaic, pyrography and painting classes with Inga Burina in her Benicàssim studio. For children and adults, from scratch. Summer 2026 from 25 €.",
-    "ru": "Уроки керамики, мозаики, пирографии и живописи с Ингой Буриной в студии в Benicàssim. Для детей и взрослых, с нуля. Лето 2026 от 25 €."
+    "es": "Clases de cerámica, mosaico, pirografía y pintura con Inga Burina en su estudio de Benicàssim. Niños y adultos, desde cero. Grupos pequeños; fechas en WhatsApp.",
+    "en": "Pottery, ceramic, mosaic and painting classes with Inga Burina at her Benicàssim studio. Kids and adults, beginners welcome. Small groups; dates on WhatsApp.",
+    "ru": "Уроки керамики, мозаики, пирографии и живописи с Ингой Буриной в студии в Benicàssim. Дети и взрослые, с нуля. Маленькие группы; даты — в WhatsApp."
    },
    "img_alt": {
     "es": "Clase de cerámica al aire libre con niños y adultos en el estudio de Inga Burina, Benicàssim",
@@ -1951,9 +1951,89 @@
     "ru": "Занятие по керамике на открытом воздухе с детьми и взрослыми в студии Инги Буриной, Benicàssim"
    },
    "snippet": {
-    "es": "En mi estudio de Benicàssim, Ingart Art House, imparto clases de cerámica y arte decorativo para niños y adultos, desde cero o con experiencia. Cada persona trabaja su propia pieza — de la idea a la forma cocida — con las mismas técnicas que uso en los encargos.",
-    "en": "At my Benicàssim studio, Ingart Art House, I teach ceramic and decorative art classes for children and adults, from scratch or with experience. Each person works on their own piece — from the idea to the fired form — with the same techniques I use in commissions.",
-    "ru": "В моей студии в Benicàssim, Ingart Art House, я веду уроки керамики и декоративного искусства для детей и взрослых — с нуля или с опытом. Каждый работает над своей вещью — от идеи до обожжённой формы — теми же техниками, что я использую в заказах."
+    "es": "En mi estudio de Benicàssim, Ingart Art House, imparto clases y talleres de cerámica y arte decorativo para niños y adultos, desde cero o con experiencia. Cada persona trabaja su propia pieza — de la idea a la forma cocida — con las mismas técnicas que uso en los encargos. Grupos pequeños; las próximas fechas, por WhatsApp.",
+    "en": "At my Benicàssim studio, Ingart Art House, I teach pottery, ceramic and decorative art classes for children and adults, beginners or experienced. Each person works on their own piece — from the idea to the fired form — with the same techniques I use in commissions. Small groups; ask me about the next dates on WhatsApp.",
+    "ru": "В моей студии в Benicàssim, Ingart Art House, я веду уроки керамики и декоративного искусства для детей и взрослых — с нуля или с опытом. Каждый работает над своей вещью — от идеи до обожжённой формы — теми же техниками, что я использую в заказах. Группы маленькие; ближайшие даты — в WhatsApp."
+   },
+   "facts": {
+    "es": [
+     [
+      "Quién enseña",
+      "Inga Burina, artista ceramista"
+     ],
+     [
+      "Dónde",
+      "Ingart Art House, mi estudio en Benicàssim (Castellón)"
+     ],
+     [
+      "Para quién",
+      "Niños y adultos, desde cero o con experiencia"
+     ],
+     [
+      "Formato",
+      "Grupos pequeños · sesiones de hora y media"
+     ],
+     [
+      "Incluido",
+      "Materiales, esmaltes y cocción de tus piezas"
+     ],
+     [
+      "Fechas, precio y reserva",
+      "Por WhatsApp"
+     ]
+    ],
+    "en": [
+     [
+      "Teacher",
+      "Inga Burina, ceramic artist"
+     ],
+     [
+      "Where",
+      "Ingart Art House, my studio in Benicàssim (Castellón, Spain)"
+     ],
+     [
+      "Who for",
+      "Children and adults, beginners or experienced"
+     ],
+     [
+      "Format",
+      "Small groups · 1.5-hour sessions"
+     ],
+     [
+      "Included",
+      "Materials, glazes and firing of your pieces"
+     ],
+     [
+      "Dates, price and booking",
+      "On WhatsApp"
+     ]
+    ],
+    "ru": [
+     [
+      "Кто ведёт",
+      "Инга Бурина, художник-керамист"
+     ],
+     [
+      "Где",
+      "Ingart Art House, моя студия в Benicàssim (Castellón)"
+     ],
+     [
+      "Для кого",
+      "Дети и взрослые, с нуля или с опытом"
+     ],
+     [
+      "Формат",
+      "Маленькие группы · занятия по полтора часа"
+     ],
+     [
+      "Включено",
+      "Материалы, глазури и обжиг ваших работ"
+     ],
+     [
+      "Даты, цена и запись",
+      "В WhatsApp"
+     ]
+    ]
    },
    "intro": {
     "es": [
@@ -2000,11 +2080,6 @@
      "Для детей и взрослых · с нуля или с опытом"
     ]
    },
-   "price": {
-    "es": "Clases de verano 2026 · desde 25 € · en grupos pequeños. Fechas y plazas por WhatsApp.",
-    "en": "Summer 2026 classes · from 25 € · in small groups. Dates and places via WhatsApp.",
-    "ru": "Летние классы 2026 · от 25 € · в маленьких группах. Даты и места — в WhatsApp."
-   },
    "gallery": [
     {
      "img": "SRC_CLASS_HANDSON",
@@ -2042,8 +2117,12 @@
       "Sí. Trabajo con niños y con adultos; el enfoque y el ritmo se adaptan a cada grupo."
      ],
      [
-      "¿Cómo me apunto?",
-      "Escríbeme por WhatsApp y te digo las fechas, los horarios y las plazas disponibles de la temporada. Los grupos son pequeños."
+      "¿Cuánto dura una clase y qué incluye?",
+      "Una sesión dura hora y media. Los materiales, los esmaltes y la cocción de tus piezas están incluidos."
+     ],
+     [
+      "¿Cómo me apunto y cuánto cuesta?",
+      "Escríbeme por WhatsApp: te digo cuándo son las próximas clases, los horarios, el precio y las plazas disponibles. Los grupos son pequeños."
      ]
     ],
     "en": [
@@ -2056,8 +2135,12 @@
       "Yes. I work with both children and adults; the approach and the pace adapt to each group."
      ],
      [
-      "How do I sign up?",
-      "Message me on WhatsApp and I'll tell you the dates, times and places available for the season. Groups are small."
+      "How long is a class and what is included?",
+      "A session lasts an hour and a half. Materials, glazes and the firing of your pieces are included."
+     ],
+     [
+      "How do I sign up and how much does it cost?",
+      "Message me on WhatsApp: I'll tell you when the next classes are, the times, the price and the places available. Groups are small."
      ]
     ],
     "ru": [
@@ -2070,15 +2153,19 @@
       "Да. Работаю и с детьми, и со взрослыми; подход и темп подстраиваются под каждую группу."
      ],
      [
-      "Как записаться?",
-      "Напишите мне в WhatsApp — расскажу даты, время и свободные места на сезон. Группы небольшие."
+      "Сколько длится занятие и что входит?",
+      "Занятие длится полтора часа. Материалы, глазури и обжиг ваших работ включены."
+     ],
+     [
+      "Как записаться и сколько стоит?",
+      "Напишите мне в WhatsApp — расскажу, когда ближайшие занятия, время, цену и свободные места. Группы небольшие."
      ]
     ]
    },
    "cta": {
-    "es": "Apuntarme a una clase",
-    "en": "Book a class",
-    "ru": "Записаться на занятие"
+    "es": "Consultar fechas por WhatsApp",
+    "en": "Ask about dates on WhatsApp",
+    "ru": "Узнать даты в WhatsApp"
    },
    "related": [
     "sobre-inga"

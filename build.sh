@@ -568,8 +568,19 @@ def sections_html(page, code):
                    f'    <div class="prose reveal">\n{body}    </div>\n  </div></section>\n')
     return "".join(out)
 
+FACTS_H = {"es": "En resumen", "en": "At a glance", "ru": "Коротко"}
+
+def facts_html(page, code):
+    """Optional `facts`: answer-first [label, value] rows right under the hero."""
+    rows = (page.get("facts") or {}).get(code)
+    if not rows: return ""
+    trs = "".join(f'      <tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>\n' for k, v in rows)
+    return (f'  <section class="subsection"><div class="wrap">\n'
+            f'    <h2 class="reveal">{esc(FACTS_H[code])}</h2>\n'
+            f'    <table class="details reveal">\n{trs}    </table>\n  </div></section>\n')
+
 def render_service(page, code):
-    out = [hero_block(page, code)]
+    out = [hero_block(page, code), facts_html(page, code)]
     if page.get("intro"):
         out.append(prose_section(None, page["intro"][code], code))
     out.append(sections_html(page, code))
