@@ -547,10 +547,30 @@ def prose_section(title, paras, code):
     return (f'  <section class="subsection"><div class="wrap">\n{head}'
             f'    <div class="prose reveal">\n{ps}    </div>\n  </div></section>\n')
 
+def sections_html(page, code):
+    """Optional `sections`: [{h2, paras?, steps?, list?, link?}] — long-form service copy."""
+    out = []
+    for sec in page.get("sections") or []:
+        body = "".join(f'      <p>{esc(x)}</p>\n' for x in (sec.get("paras") or {}).get(code, []))
+        if sec.get("steps"):
+            body += ('      <ol class="steps">\n'
+                     + "".join(f'        <li>{esc(x)}</li>\n' for x in sec["steps"][code]) + '      </ol>\n')
+        if sec.get("list"):
+            body += ('      <ul class="checklist">\n'
+                     + "".join(f'        <li>{esc(x)}</li>\n' for x in sec["list"][code]) + '      </ul>\n')
+        if sec.get("link"):
+            body += (f'      <p><a class="has-arrow" href="{sub_rel(byid[sec["link"]["id"]]["path"][code])}">'
+                     f'{esc(sec["link"]["label"][code])}</a></p>\n')
+        out.append(f'  <section class="subsection"><div class="wrap">\n'
+                   f'    <h2 class="reveal">{esc(sec["h2"][code])}</h2>\n'
+                   f'    <div class="prose reveal">\n{body}    </div>\n  </div></section>\n')
+    return "".join(out)
+
 def render_service(page, code):
     out = [hero_block(page, code)]
     if page.get("intro"):
         out.append(prose_section(None, page["intro"][code], code))
+    out.append(sections_html(page, code))
     if page.get("includes"):
         lis = "".join(f'      <li>{esc(x)}</li>\n' for x in page["includes"][code])
         out.append(f'  <section class="subsection"><div class="wrap">\n'
@@ -659,6 +679,11 @@ for page in pages:
             graph.insert(1, {"@type": "WebPage", "@id": canon, "url": canon, "name": page["title"][code],
                              "inLanguage": code, "isPartOf": {"@id": SITE + "#website"},
                              "mainEntity": {"@id": entity["@id"]}, **dates})
+        if page.get("faq"):
+            graph.append({"@type": "FAQPage", "@id": canon + "#faq", "inLanguage": code,
+                          "mainEntity": [{"@type": "Question", "name": q,
+                                          "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                         for q, a in page["faq"][code]]})
         main += updated_html(rec, code)
         body = (HEADER + "\n<main>\n" + main + "</main>\n" + WAFAB + "\n" + FOOTER + "\n" + SCRIPT + "\n")
         body = body.replace("%%LANGSWITCH%%", langswitch(code, {c: sub_rel(page["path"][c]) for c in CODES}))
