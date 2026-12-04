@@ -140,8 +140,9 @@ Contact-sheet trick to choose from many source photos:
   fixes link previews showing the wrong image.
 - `robots.txt` (open to all bots incl. AI) + `sitemap.xml` (home + subpages, with hreflang).
 - **Page dates are real** (`lastmod.json`, committed). Each URL has a fingerprint of its own content —
-  title, meta description, `<main>`, its JSON-LD entity and the bytes of the photos it shows; header,
-  footer and CSS are left out. A new fingerprint → today's date (Europe/Madrid). That one date feeds
+  title, meta description, the visible content of `<main>` (text, image/link targets, alt texts — not
+  markup, so class/animation edits don't count), its JSON-LD entity and the bytes of the photos it
+  shows; header, footer and CSS are left out. A new fingerprint → today's date (Europe/Madrid). That one date feeds
   sitemap `<lastmod>`, JSON-LD `datePublished`/`dateModified` (a `WebPage` node whose `mainEntity` is the
   Service/VisualArtwork; ProfilePage/CollectionPage carry the dates themselves) and the visible line
   "Actualizado: 4 de diciembre de 2026" at the foot of every subpage. Rules: never edit dates by hand to

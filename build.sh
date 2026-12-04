@@ -365,7 +365,8 @@ def fill_navurls(s, code):
              .replace("%%URL_BOCAPEZ%%",   NAVURL["vajilla-boca-pez"][code]))
 
 # --- freshness: one date per URL that moves ONLY when the page's content moves ---------
-# Fingerprint = title + description + <main> + the page's own JSON-LD entity (all without
+# Fingerprint = title + description + visible content of <main> (text, image/link targets,
+# alt texts — not markup) + the page's own JSON-LD entity (all without
 # the dates themselves) + the bytes of the photos it shows. Header/footer/CSS, the shared
 # studio node and FAQPage (it mirrors the FAQ already in <main>) are not part of it. A new
 # fingerprint → today's date (Madrid). The date feeds sitemap <lastmod>, JSON-LD
@@ -384,6 +385,12 @@ def asset_bytes_digest(tokens):
     for p in sorted({ASSET_OF[t] for t in tokens if t in ASSET_OF}):
         h.update(pathlib.Path(p).read_bytes())
     return h.hexdigest()
+
+def visible(html):
+    """What a reader gets from a fragment: its text plus image/link targets and alt texts —
+    so markup-only edits (classes, wrappers, animation) do not count as a content change."""
+    attrs = re.findall(r'(?:src|href|alt)="([^"]*)"', html)
+    return re.sub(r"<[^>]+>", " ", html) + "\n" + " ".join(attrs)
 
 def stamp(url_path, *parts):
     """Record for url_path ({hash, date, published}), bumping date if the content changed."""
@@ -413,7 +420,7 @@ for code in CODES:
     home_alts = [(c, home_url(c)) for c in CODES]
     home_ld = home_jsonld(code)
     home_main = re.search(r"<main>.*</main>", page, re.S).group(0)
-    stamp(home_rel(code), i18n[code]["meta.title"], i18n[code]["meta.description"], home_main,
+    stamp(home_rel(code), i18n[code]["meta.title"], i18n[code]["meta.description"], visible(home_main),
           home_ld, asset_bytes_digest(re.findall(r"/img/(SRC_[A-Z0-9_]+)\.webp", home_main)))
     doc = head_common(code, i18n[code]["meta.title"], i18n[code]["meta.description"],
                       home_url(code), home_alts, "/img/SRC_HERO.webp", home_ld,
@@ -532,16 +539,17 @@ def cta_section(page, code):
             f'  </div></section>\n')
 
 def hero_block(page, code, with_media=True, meta_line=None):
+    # no .reveal here: first-screen content must paint at once (fade-in delayed LCP by ~2.5 s)
     eye = page.get("eyebrow", {}).get(code) or KIND_EYE[page["kind"]][code]
     ml = f'    <p class="meta-line">{esc(meta_line)}</p>\n' if meta_line else ""
     media = ""
     if with_media and page.get("img"):
-        media = (f'  <div class="wrap"><div class="sub-hero-img reveal">'
+        media = (f'  <div class="wrap"><div class="sub-hero-img">'
                  f'<img fetchpriority="high" src="{img_url(page["img"])}" alt="{esc(page.get("img_alt",{}).get(code) or page["h1"][code])}">'
                  f'</div></div>\n')
     return (
         f'  <div class="wrap">\n    {crumbs_html(page, code)}\n'
-        f'    <header class="subhero reveal">\n'
+        f'    <header class="subhero">\n'
         f'      <p class="eyebrow">{esc(eye)}</p>\n'
         f'      <h1>{esc(page["h1"][code])}</h1>\n'
         f'{ml}'
@@ -693,7 +701,7 @@ for page in pages:
         own = [entity]                       # the page's own entities → part of the fingerprint
         if page["kind"] == "profile":
             own.append(person_node(code)); graph.append(own[-1])
-        rec = stamp(sub_rel(path), page["title"][code], page["desc"][code], main,
+        rec = stamp(sub_rel(path), page["title"][code], page["desc"][code], visible(main),
                     json.dumps(clean(own), ensure_ascii=False, sort_keys=True),
                     asset_bytes_digest(re.findall(r"/img/(SRC_[A-Z0-9_]+)\.webp", main)))
         dates = {"datePublished": rec["published"], "dateModified": rec["date"]}
