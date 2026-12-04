@@ -354,8 +354,9 @@ def fill_navurls(s, code):
              .replace("%%URL_BOCAPEZ%%",   NAVURL["vajilla-boca-pez"][code]))
 
 # --- freshness: one date per URL that moves ONLY when the page's content moves ---------
-# Fingerprint = title + description + <main> + JSON-LD (all without the dates themselves)
-# + the bytes of the photos the page shows. Header/footer/CSS are not part of it. A new
+# Fingerprint = title + description + <main> + the page's own JSON-LD entity (all without
+# the dates themselves) + the bytes of the photos it shows. Header/footer/CSS, the shared
+# studio node and FAQPage (it mirrors the FAQ already in <main>) are not part of it. A new
 # fingerprint → today's date (Madrid). The date feeds sitemap <lastmod>, JSON-LD
 # datePublished/dateModified and the visible "Actualizado" line. lastmod.json is committed:
 # `make pages` builds before committing, so CI finds the same fingerprints and keeps the
@@ -445,6 +446,9 @@ INCLUDES_H  = {"es": "Qué incluye", "en": "What's included", "ru": "Что вх
 FAQ_H       = {"es": "Preguntas frecuentes", "en": "FAQ", "ru": "Частые вопросы"}
 GALLERY_H   = {"es": "Galería", "en": "Gallery", "ru": "Галерея"}
 UPDATED_L   = {"es": "Actualizado", "en": "Updated", "ru": "Обновлено"}
+DETAILS_H   = {"es": "Ficha del proyecto", "en": "Project details", "ru": "О проекте"}
+RELATED_H   = {"es": "También te puede interesar", "en": "You may also like", "ru": "Смотрите также"}
+
 MONTHS = {"es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
           "en": "January February March April May June July August September October November December".split(),
           "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()}
@@ -456,8 +460,6 @@ def human_date(iso, code):
 def updated_html(rec, code):
     return (f'  <div class="wrap"><p class="updated">{UPDATED_L[code]}: '
             f'<time datetime="{rec["date"]}">{human_date(rec["date"], code)}</time></p></div>\n')
-DETAILS_H   = {"es": "Ficha del proyecto", "en": "Project details", "ru": "О проекте"}
-RELATED_H   = {"es": "También te puede interesar", "en": "You may also like", "ru": "Смотрите также"}
 
 def esc(s): return H.escape(str(s))
 
