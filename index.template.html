@@ -689,6 +689,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:bal
 </footer>
 
 <script>
+/* visit from a Google ad (gclid / utm_source=google in the URL) → WhatsApp texts get a marker, so Inga sees the
+   lead came from the ad. No cookies or storage: works on the landing page only. ~/ingart/PLAN-google-ads.md §5 */
+var AD_MARK=/[?&](gclid|gbraid|wbraid)=|[?&]utm_source=google(&|$)/.test(location.search)
+ ?({es:" (desde el anuncio de Google)",en:" (from your Google ad)",ru:" (из рекламы в Google)"}[document.documentElement.lang]||""):"";
+if(AD_MARK) document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+ a.href+=(a.href.indexOf("?text=")>0?"":"?text=")+encodeURIComponent(AD_MARK);
+});
 /* mobile menu */
 (function(){
  var mb=document.getElementById("menuBtn"), mn=document.getElementById("mobileNav");
@@ -710,7 +717,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:bal
      var lab=fl.querySelector("span"), ctrl=fl.querySelector("select,input");
      if(lab&&ctrl&&ctrl.value.trim()) parts.push(lab.textContent.trim()+": "+ctrl.value.trim());
    });
-   var url=base+"?text="+encodeURIComponent(parts.join("\n"));
+   var url=base+"?text="+encodeURIComponent(parts.join("\n")+AD_MARK);
    window.open(url,"_blank","noopener");
  });
 })();

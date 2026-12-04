@@ -153,6 +153,10 @@ Contact-sheet trick to choose from many source photos:
   build.sh adds one deferred beacon before `</body>` on every page (`""` turns it off). Shows visits, pages,
   referrers (incl. AI assistants: chatgpt.com, perplexity.ai, gemini.google.com…) and countries in the
   maintainer's Cloudflare account → Web Analytics → ingartstudio.es. It does not count WhatsApp clicks.
+- **Google Ads leads**: when the URL has `gclid`/`gbraid`/`wbraid` or `utm_source=google` (an ad click), the
+  first script in `index.template.html` appends `AD_MARK` — «(desde el anuncio de Google)» / EN / RU — to every
+  `wa.me` prefill and to the brief-form message, so Inga can count ad leads in WhatsApp. No cookies or storage,
+  so it only marks messages sent from the landing page itself.
 - **IndexNow**: CI pings `api.indexnow.org` after deploy (key file in `static/`), so Bing/Yandex
   learn about updates immediately. Google/Bing verification files live in `static/`.
 - `/.well-known/agent.json` ([agent-json.com](https://agent-json.com/) discovery doc): generated in
