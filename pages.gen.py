@@ -20,6 +20,8 @@ Field reference (per page dict):
             desc = meta description, snippet = promptable answer-first lead)
             ⚠ KEEP EACH `desc` ≤ 160 CHARACTERS (Bing/Google truncate longer; Bing
             Webmaster flags them). Home meta.description lives in i18n.json, same limit.
+            ⚠ KEEP EACH `title` ≤ 70 CHARACTERS (Bing Webmaster: "Title too long").
+            The generator prints a warning for any title/desc over the limit.
   serviceType   (service) English service type for JSON-LD
   intro/includes/faq/price      (service) localized bodies; faq = list of [q,a]
   sections  (service, optional) long-form blocks after intro: list of {h2, paras?, steps?,
@@ -47,7 +49,7 @@ pages.append({
   "h1": tri("Servicios de arte cerámico a medida",
             "Custom ceramic art services",
             "Услуги авторского керамического искусства"),
-  "title": tri("Servicios — murales, paneles y vajilla cerámica a medida | IngArt Studio",
+  "title": tri("Murales, paneles y vajilla cerámica a medida | IngArt Studio",
                "Services — custom ceramic murals, panels and tableware | IngArt Studio",
                "Услуги — керамические муралы, панно и посуда на заказ | IngArt Studio"),
   "desc": tri("Murales y paneles cerámicos a medida, vajilla de autor para restaurantes y decoración cerámica en Benicàssim y Castellón. Desde el boceto al montaje.",
@@ -273,9 +275,9 @@ pages.append({
   "h1": tri("Vajilla cerámica personalizada para restaurantes y hostelería",
             "Custom ceramic tableware for restaurants and hospitality",
             "Керамическая посуда ручной работы на заказ для ресторанов и отелей"),
-  "title": tri("Vajilla personalizada para restaurantes · cerámica artesanal en Castellón | Inga Burina",
-               "Custom ceramic tableware for restaurants · handmade in Castellón, Spain | Inga Burina",
-               "Керамическая посуда на заказ для ресторанов · ручная работа, Испания | Инга Бурина"),
+  "title": tri("Vajilla personalizada para restaurantes en Castellón | Inga Burina",
+               "Custom ceramic tableware for restaurants, Spain | Inga Burina",
+               "Керамическая посуда на заказ для ресторанов | Инга Бурина"),
   "desc": tri("Vajilla de cerámica personalizada y hecha a mano para restaurantes, hoteles y chefs en Castellón y Valencia. Colecciones a medida, series cortas y reposiciones.",
               "Custom handmade ceramic tableware for restaurants, hotels and chefs in Castellón and Valencia, Spain. Bespoke collections, short series and re-orders.",
               "Керамическая посуда ручной работы на заказ для ресторанов, отелей и шефов в Castellón и Valencia. Коллекции под ваш бренд, короткие серии, дозаказы."),
@@ -552,9 +554,9 @@ pages.append({
   "h1": tri("Donde las montañas tocan el cielo",
             "Where the mountains touch the sky",
             "Там, где горы касаются неба"),
-  "title": tri("Panel cerámico «Donde las montañas tocan el cielo» · casa privada, Castellón | Inga Burina",
-               "Ceramic panel “Where the mountains touch the sky” · private home, Castellón | Inga Burina",
-               "Керамическое панно «Там, где горы касаются неба» · частный дом, Castellón | Инга Бурина"),
+  "title": tri("Panel cerámico para una casa privada en Castellón | Inga Burina",
+               "Ceramic panel for a private home in Castellón | Inga Burina",
+               "Керамическое панно для частного дома в Castellón | Инга Бурина"),
   "desc": tri("Caso: panel cerámico a medida para una vivienda en la costa de Castellón — costa rocosa con agaves y una abubilla al atardecer, cerámica pintada a mano.",
               "Case study: a custom ceramic panel for a home on the Castellón coast — rocky coast with agaves and a hoopoe at dusk, in hand-painted ceramic.",
               "Кейс: керамическое панно на заказ для дома на побережье Castellón — скалистый берег с агавами и удод на закате, расписная керамика."),
@@ -626,9 +628,9 @@ pages.append({
   "h1": tri("Una selva para el restaurante Habanero",
             "A jungle for Habanero restaurant",
             "Джунгли для ресторана Habanero"),
-  "title": tri("Mural cerámico «Selva» · restaurante Habanero, Benicàssim | Inga Burina",
+  "title": tri("Mural cerámico «Selva» · Habanero, Benicàssim | Inga Burina",
                "Ceramic jungle mural · Habanero restaurant, Benicàssim | Inga Burina",
-               "Керамический мурал «Джунгли» · ресторан Habanero, Benicàssim | Инга Бурина"),
+               "Керамический мурал «Джунгли» · Habanero, Benicàssim | Инга Бурина"),
   "desc": tri("Caso: mural de selva tropical para el restaurante Habanero en Benicàssim — pintura mural y azulejo cerámico pintado a mano, ligado a la marca del local.",
               "Case study: a tropical jungle mural for Habanero restaurant in Benicàssim — wall painting and hand-painted ceramic tile, tied to the venue's brand.",
               "Кейс: мурал тропических джунглей для ресторана Habanero в Benicàssim — настенная роспись и расписная керамическая плитка, под бренд заведения."),
@@ -700,9 +702,9 @@ pages.append({
   "h1": tri("Cerámica creada para el lugar: Boca Pez",
             "Ceramics created for the place: Boca Pez",
             "Керамика, созданная для места: Boca Pez"),
-  "title": tri("Vajilla cerámica a medida · restaurante Boca Pez, Benicàssim | Inga Burina",
-               "Bespoke ceramic tableware · Boca Pez restaurant, Benicàssim | Inga Burina",
-               "Авторская керамическая посуда · ресторан Boca Pez, Benicàssim | Инга Бурина"),
+  "title": tri("Vajilla cerámica · restaurante Boca Pez, Benicàssim | Inga Burina",
+               "Ceramic tableware · Boca Pez restaurant, Benicàssim | Inga Burina",
+               "Керамическая посуда · ресторан Boca Pez, Benicàssim | Инга Бурина"),
   "desc": tri("Caso: colección de vajilla cerámica de servicio, hecha a mano y a medida, para el restaurante de marisco Boca Pez en Benicàssim.",
               "Case study: a handmade, bespoke ceramic serving tableware collection for the seafood restaurant Boca Pez in Benicàssim.",
               "Кейс: коллекция керамической сервировочной посуды ручной работы на заказ для рыбного ресторана Boca Pez в Benicàssim."),
@@ -979,6 +981,11 @@ data = {
     "_generated_by": "pages.gen.py — DO NOT edit pages.json by hand; edit pages.gen.py and rebuild",
     "pages": pages,
 }
+for p in pages:
+    for c, t in p["title"].items():
+        if len(t) > 70: print(f"pages.gen: WARNING title > 70 chars ({len(t)}): {p['id']} {c}")
+    for c, t in p["desc"].items():
+        if len(t) > 160: print(f"pages.gen: WARNING desc > 160 chars ({len(t)}): {p['id']} {c}")
 out = pathlib.Path(__file__).with_name("pages.json")
 out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"pages.gen: wrote {out.name} with {len(pages)} pages")
