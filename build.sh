@@ -100,8 +100,12 @@ SITE = "https://ingartstudio.es/"
 # is public by design (it ships in every page). Dashboard: Cloudflare → Web Analytics →
 # ingartstudio.es (account of the site maintainer, not the DNS account). "" disables it.
 CF_BEACON_TOKEN = "1b450add401b47569b74f260485ffebe"
-ANALYTICS = (f"<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
-             f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>\n" if CF_BEACON_TOKEN else "")
+# Injected after window "load": a plain <script src> competes with the hero image and cost
+# ~1 s of Lighthouse LCP (2.1 → 3.3 s) on 2026-12-04; after load it is off the critical path.
+ANALYTICS = ('<script>addEventListener("load",function(){var s=document.createElement("script");'
+             's.src="https://static.cloudflareinsights.com/beacon.min.js";'
+             f's.setAttribute("data-cf-beacon",\'{{"token":"{CF_BEACON_TOKEN}"}}\');'
+             'document.body.appendChild(s)})</script>\n' if CF_BEACON_TOKEN else "")
 LANGS = [("es", "/"), ("en", "/en/"), ("ru", "/ru/")]   # order = priority; es is primary
 CODES = [c for c, _ in LANGS]
 
