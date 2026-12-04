@@ -36,6 +36,7 @@ web/
 ├── contact.config.json   ← WhatsApp / email / telegram for the CTAs and the brief form
 ├── reviews.config.json   ← curation (featured ids, max, googleUrl) for reviews
 ├── reviews.json          ← the reviews shown on the home page (import-reviews.mjs can refresh)
+├── lastmod.json          ← page dates: content fingerprint → date per URL (written by build.sh, committed)
 ├── assets/               ← original source photos (JPEG). build.sh resizes them to WebP.
 ├── static/               ← passthrough files copied to site root as-is (search-engine
 │                            verification: BingSiteAuth.xml, IndexNow key, google*.html …)
@@ -62,8 +63,8 @@ it stays local. The repo contains only the public site sources.
    exactly one source of chrome; edit the header once and all pages change.
 5. **Renders every subpage** from `pages.json` (one renderer per `kind`), wrapping the shell
    around a per-kind `<main>`, and writing its own `<head>`.
-6. Writes `robots.txt`, `sitemap.xml` (home + all subpages, with hreflang; `<lastmod>` = git date of
-   the page's own content, see §6), `/.well-known/agent.json`, `llms.txt`, `CNAME`, `.nojekyll`, and copies
+6. Writes `robots.txt`, `sitemap.xml` (home + all subpages, with hreflang; `<lastmod>` = date the
+   page's own content last changed, from `lastmod.json`, see §6), `/.well-known/agent.json`, `llms.txt`, `CNAME`, `.nojekyll`, and copies
    `static/*` to the site root.
 
 **Server-side i18n**: translatable nodes in the template carry `data-i` (text), `data-i-ph`
@@ -138,11 +139,15 @@ Contact-sheet trick to choose from many source photos:
   of its own hero (`og-<TOKEN>.jpg`); the home uses the signature triptych `og.jpg`. This is what
   fixes link previews showing the wrong image.
 - `robots.txt` (open to all bots incl. AI) + `sitemap.xml` (home + subpages, with hreflang).
-  **`<lastmod>` is real**: the date of the last commit that touched that page's content — its block
-  in `pages.gen.py` (`git log -L`) plus the images it shows; the home uses the template, `i18n.json`,
-  reviews and contact config. It is *not* the build date (a lastmod that moves for every URL on every
-  deploy gets ignored by crawlers). Uncommitted local edits → today; CI clones with `fetch-depth: 0`
-  so it sees the history. Chrome-only changes (header/footer) do not bump subpages.
+- **Page dates are real** (`lastmod.json`, committed). Each URL has a fingerprint of its own content —
+  title, meta description, `<main>`, its JSON-LD entity and the bytes of the photos it shows; header,
+  footer and CSS are left out. A new fingerprint → today's date (Europe/Madrid). That one date feeds
+  sitemap `<lastmod>`, JSON-LD `datePublished`/`dateModified` (a `WebPage` node whose `mainEntity` is the
+  Service/VisualArtwork; ProfilePage/CollectionPage carry the dates themselves) and the visible line
+  "Actualizado: 4 de diciembre de 2026" at the foot of every subpage. Rules: never edit dates by hand to
+  look fresh — change the text and the date follows; `make pages` builds before committing, so the file
+  is committed with the content (CI warns if its own build rewrote it). A record without `hash` is a
+  seed: the date is kept and the current content becomes its baseline.
 - **IndexNow**: CI pings `api.indexnow.org` after deploy (key file in `static/`), so Bing/Yandex
   learn about updates immediately. Google/Bing verification files live in `static/`.
 - `/.well-known/agent.json` ([agent-json.com](https://agent-json.com/) discovery doc): generated in
@@ -172,7 +177,8 @@ make test           # headless-Chrome responsive assertions (needs Chrome; CHROM
 - **CI** (`.github/workflows/deploy.yml`): on push to `main`, installs ImageMagick+WebP, runs
   `build.sh`, uploads `dist/` as the Pages artifact, deploys, then pings IndexNow.
 - **Deploy = git push from `web/`.** `web/` is a git repo whose origin is
-  `github.com/rz237/ingartstudio.es` (branch `main`). `make pages` does add/commit/push.
+  `github.com/rz237/ingartstudio.es` (branch `main`). `make pages` does build/add/commit/push —
+  prefer it over a bare push: the build rewrites `lastmod.json`, which must ship with the content.
 - **Watch a run**: `gh run watch <id> --repo rz237/ingartstudio.es`.
 
 ---

@@ -24,8 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # full history: build.sh derives sitemap <lastmod> from git commit dates
 
       - name: Install ImageMagick + WebP
         run: |
@@ -38,6 +36,13 @@ jobs:
 
       - name: Build site
         run: ./build.sh
+
+      # lastmod.json (page dates: sitemap <lastmod>, JSON-LD dateModified, "Actualizado")
+      # is committed — `make pages` builds before committing. If CI's build rewrote it,
+      # content was pushed without a local build: changed pages get today's date only for
+      # this deploy, and the date moves again on the next one. Warn instead of failing.
+      - name: Check page dates are committed
+        run: git diff --quiet -- lastmod.json || echo "::warning::lastmod.json is stale — run make build and commit it"
 
       # Требует, чтобы владелец репо один раз выставил Settings → Pages → Source:
       # "GitHub Actions" (переключение build_type/cname доступно только admin —

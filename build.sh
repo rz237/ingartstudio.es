@@ -79,7 +79,7 @@ for m in "${MAP[@]}"; do
   # per-token Open Graph preview (1200x630 JPEG — robust for link scrapers that dislike WebP);
   # each page references its own hero so social/Telegram previews are page-specific.
   "$MAGICK" "$src" -auto-orient -resize 1200x630^ -gravity center -extent 1200x630 -strip -quality 82 "$TMP/og-$tok.jpg"
-  printf '%s\t%s\n' "$tok" "$src" >> "$TMP/assets.tsv"   # token → source, for sitemap <lastmod>
+  printf '%s\t%s\n' "$tok" "$src" >> "$TMP/assets.tsv"   # token → source, for the freshness fingerprint (lastmod.json)
 done
 
 # Default Open Graph preview for the home page (the signature triptych)
@@ -91,7 +91,7 @@ done
 if [ -f pages.gen.py ]; then python3 pages.gen.py; fi
 
 python3 - "$TEMPLATE" "dist" "$TMP" <<'PY'
-import html as H, json, pathlib, re, shutil, subprocess, sys, urllib.parse, datetime
+import html as H, json, pathlib, re, shutil, sys, urllib.parse, datetime, hashlib, zoneinfo
 
 template, distdir, tmp = sys.argv[1], sys.argv[2], sys.argv[3]
 SITE = "https://ingartstudio.es/"
@@ -353,6 +353,39 @@ def fill_navurls(s, code):
              .replace("%%URL_VAJILLA%%",   NAVURL["vajilla-restaurantes"][code])
              .replace("%%URL_BOCAPEZ%%",   NAVURL["vajilla-boca-pez"][code]))
 
+# --- freshness: one date per URL that moves ONLY when the page's content moves ---------
+# Fingerprint = title + description + <main> + JSON-LD (all without the dates themselves)
+# + the bytes of the photos the page shows. Header/footer/CSS are not part of it. A new
+# fingerprint → today's date (Madrid). The date feeds sitemap <lastmod>, JSON-LD
+# datePublished/dateModified and the visible "Actualizado" line. lastmod.json is committed:
+# `make pages` builds before committing, so CI finds the same fingerprints and keeps the
+# dates. A record without "hash" is a seed: its date is kept and the current fingerprint
+# becomes its baseline. Never edit dates by hand to look fresh.
+LASTMOD_FILE = pathlib.Path("lastmod.json")
+lastmod = json.loads(LASTMOD_FILE.read_text(encoding="utf-8")) if LASTMOD_FILE.exists() else {}
+TODAY = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date().isoformat()
+ASSET_OF = dict(l.split("\t", 1) for l in (pathlib.Path(tmp) / "assets.tsv").read_text().splitlines() if "\t" in l)
+seen = set()
+
+def asset_bytes_digest(tokens):
+    h = hashlib.sha1()
+    for p in sorted({ASSET_OF[t] for t in tokens if t in ASSET_OF}):
+        h.update(pathlib.Path(p).read_bytes())
+    return h.hexdigest()
+
+def stamp(url_path, *parts):
+    """Record for url_path ({hash, date, published}), bumping date if the content changed."""
+    h = hashlib.sha1("\n".join(re.sub(r"\s+", " ", p) for p in parts).encode()).hexdigest()[:16]
+    rec = lastmod.get(url_path)
+    if rec is None:
+        rec = lastmod[url_path] = {"hash": h, "date": TODAY, "published": TODAY}
+    elif not rec.get("hash"):
+        rec["hash"] = h
+    elif rec["hash"] != h:
+        rec.update(hash=h, date=TODAY)
+    seen.add(url_path)
+    return rec
+
 # ==========================================================================
 #  HOME — three languages, from the full template (chrome + main)
 # ==========================================================================
@@ -366,8 +399,12 @@ for code in CODES:
     if left:
         sys.exit(f"build: unreplaced tokens (home {code}): {sorted(set(left))}")
     home_alts = [(c, home_url(c)) for c in CODES]
+    home_ld = home_jsonld(code)
+    home_main = re.search(r"<main>.*</main>", page, re.S).group(0)
+    stamp(home_rel(code), i18n[code]["meta.title"], i18n[code]["meta.description"], home_main,
+          home_ld, asset_bytes_digest(re.findall(r"/img/(SRC_[A-Z0-9_]+)\.webp", home_main)))
     doc = head_common(code, i18n[code]["meta.title"], i18n[code]["meta.description"],
-                      home_url(code), home_alts, "/img/SRC_HERO.webp", home_jsonld(code),
+                      home_url(code), home_alts, "/img/SRC_HERO.webp", home_ld,
                       SITE + "img/og.jpg") + page
     doc = doc.replace("</style>", "</style>\n</head>\n<body>", 1)
     doc = doc.rstrip() + "\n</body>\n</html>\n"
@@ -407,6 +444,18 @@ WA_PRE      = {"es": "Hola, me interesa: ", "en": "Hi, I'm interested in: ", "ru
 INCLUDES_H  = {"es": "Qué incluye", "en": "What's included", "ru": "Что входит"}
 FAQ_H       = {"es": "Preguntas frecuentes", "en": "FAQ", "ru": "Частые вопросы"}
 GALLERY_H   = {"es": "Galería", "en": "Gallery", "ru": "Галерея"}
+UPDATED_L   = {"es": "Actualizado", "en": "Updated", "ru": "Обновлено"}
+MONTHS = {"es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+          "en": "January February March April May June July August September October November December".split(),
+          "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()}
+
+def human_date(iso, code):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} de {MONTHS[code][m-1]} de {y}" if code == "es" else f"{d} {MONTHS[code][m-1]} {y}"
+
+def updated_html(rec, code):
+    return (f'  <div class="wrap"><p class="updated">{UPDATED_L[code]}: '
+            f'<time datetime="{rec["date"]}">{human_date(rec["date"], code)}</time></p></div>\n')
 DETAILS_H   = {"es": "Ficha del proyecto", "en": "Project details", "ru": "О проекте"}
 RELATED_H   = {"es": "También te puede interesar", "en": "You may also like", "ru": "Смотрите также"}
 
@@ -567,14 +616,14 @@ RENDER = {"service": render_service, "project": render_project,
 def page_entity(page, code, canon):
     k = page["kind"]
     if k == "service":
-        return {"@type": "Service", "name": page["h1"][code],
+        return {"@type": "Service", "@id": canon + "#service", "name": page["h1"][code],
                 "serviceType": page.get("serviceType"), "provider": {"@id": SITE + "#studio"},
                 "areaServed": ["Benicàssim", "Castellón", "Comunitat Valenciana"],
                 "url": canon, "description": page["desc"][code], "inLanguage": code}
     if k == "project":
         aw = page.get("artwork", {})
         first = (page.get("gallery") or [{"img": page.get("img")}])[0]["img"]
-        return {"@type": "VisualArtwork", "name": aw.get("name") or page["h1"][code],
+        return {"@type": "VisualArtwork", "@id": canon + "#artwork", "name": aw.get("name") or page["h1"][code],
                 "artform": aw.get("artform"), "artMedium": aw.get("artMedium"),
                 "material": aw.get("material"), "creator": {"@id": SITE + "#inga"},
                 "dateCreated": aw.get("dateCreated"),
@@ -586,7 +635,7 @@ def page_entity(page, code, canon):
                 "name": page["title"][code], "mainEntity": {"@id": SITE + "#inga"}}
     if k == "hub":
         parts = [{"@id": sub_abs(byid[c]["path"][code])} for c in page.get("children", []) if c in byid]
-        return {"@type": "CollectionPage", "name": page["h1"][code], "url": canon,
+        return {"@type": "CollectionPage", "@id": canon, "name": page["h1"][code], "url": canon,
                 "description": page["desc"][code], "inLanguage": code, "hasPart": parts}
     return None
 
@@ -595,6 +644,22 @@ for page in pages:
         path = page["path"][code]
         canon = sub_abs(path)
         main = RENDER[page["kind"]](page, code)
+        entity = page_entity(page, code, canon)
+        graph = [studio_node(code, SITE), entity, breadcrumb_node(page, code)]
+        own = [entity]                       # the page's own entities → part of the fingerprint
+        if page["kind"] == "profile":
+            own.append(person_node(code)); graph.append(own[-1])
+        rec = stamp(sub_rel(path), page["title"][code], page["desc"][code], main,
+                    json.dumps(clean(own), ensure_ascii=False, sort_keys=True),
+                    asset_bytes_digest(re.findall(r"/img/(SRC_[A-Z0-9_]+)\.webp", main)))
+        dates = {"datePublished": rec["published"], "dateModified": rec["date"]}
+        if entity.get("@id") == canon:       # ProfilePage / CollectionPage already are the WebPage
+            entity.update(dates)
+        else:
+            graph.insert(1, {"@type": "WebPage", "@id": canon, "url": canon, "name": page["title"][code],
+                             "inLanguage": code, "isPartOf": {"@id": SITE + "#website"},
+                             "mainEntity": {"@id": entity["@id"]}, **dates})
+        main += updated_html(rec, code)
         body = (HEADER + "\n<main>\n" + main + "</main>\n" + WAFAB + "\n" + FOOTER + "\n" + SCRIPT + "\n")
         body = body.replace("%%LANGSWITCH%%", langswitch(code, {c: sub_rel(page["path"][c]) for c in CODES}))
         body = body.replace("%%HOME%%", home_rel(code))
@@ -603,9 +668,6 @@ for page in pages:
         left = re.findall(r"%%[A-Z_]+%%", body)
         if left:
             sys.exit(f"build: unreplaced tokens ({page['id']} {code}): {sorted(set(left))}")
-        graph = [studio_node(code, SITE), page_entity(page, code, canon), breadcrumb_node(page, code)]
-        if page["kind"] == "profile":
-            graph.append(person_node(code))
         alt_pairs = [(c, sub_abs(page["path"][c])) for c in CODES]
         preload = img_url(page["img"]) if page.get("img") else "/img/SRC_HERO.webp"
         og_url = og_image(page["img"]) if page.get("img") else SITE + "img/og.jpg"
@@ -715,59 +777,18 @@ llms = "\n".join([
 ])
 (out_root / "llms.txt").write_text(llms, encoding="utf-8")
 
-# <lastmod> = date of the last commit that touched the page's OWN content — its block in
-# pages.gen.py plus the images it shows (home: template, i18n, reviews, contact config +
-# its images) — never the build date. A lastmod that jumps on every deploy for every URL
-# teaches crawlers to ignore it. Uncommitted local edits → today (the live site is built
-# by CI after the commit, so it always sees real dates). No git / shallow clone → today.
-TODAY = datetime.date.today().isoformat()
-ASSET_OF = dict(l.split("\t", 1) for l in (pathlib.Path(tmp) / "assets.tsv").read_text().splitlines() if "\t" in l)
-
-def _git(*args):
-    try:
-        r = subprocess.run(["git", *args], capture_output=True, text=True, timeout=30)
-        return r.stdout if r.returncode == 0 else None
-    except Exception:
-        return None
-
-def git_lastmod(date_paths=(), block=None, dirty_paths=()):
-    """YYYY-MM-DD of the newest commit among date_paths / the -L block; today if dirty; None if unknown."""
-    watched = [*dirty_paths, *date_paths]
-    if watched and (_git("status", "--porcelain", "--", *watched) or "").strip():
-        return TODAY
-    dates = []
-    if date_paths:
-        d = (_git("log", "-1", "--format=%cs", "--", *date_paths) or "").strip()
-        if d: dates.append(d)
-    if block:
-        d = (_git("log", "-1", "-s", "--format=%cs", "-L", block) or "").strip().splitlines()
-        if d: dates.append(d[0])
-    return max(dates) if dates else None
-
-def assets_of(tokens):
-    return sorted({ASSET_OF[t] for t in tokens if t in ASSET_OF})
-
-def page_lastmod(page):
-    toks = [page.get("img")] + [g.get("img") for g in page.get("gallery", [])]
-    block = f'/"id": "{page["id"]}"/,/^}})/:pages.gen.py'
-    return git_lastmod(assets_of(toks), block=block, dirty_paths=["pages.gen.py"]) or TODAY
-
-def home_lastmod():
-    srcs = ["index.template.html", "i18n.json", "reviews.json", "reviews.config.json", "contact.config.json"]
-    srcs += assets_of(re.findall(r"%%(SRC_[A-Z0-9_]+)%%", frag))
-    return git_lastmod([p for p in srcs if pathlib.Path(p).exists()]) or TODAY
-
-def sm_entry(abs_by_code, lastmod):
+# sitemap <lastmod> per URL = the freshness record from stamp() above (never the build date).
+def sm_entry(rel_by_code, abs_by_code):
     alt = "".join(f'    <xhtml:link rel="alternate" hreflang="{c}" href="{abs_by_code[c]}"/>\n' for c in CODES)
     alt += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{abs_by_code["es"]}"/>\n'
     return "".join(
-        f'  <url>\n    <loc>{abs_by_code[c]}</loc>\n    <lastmod>{lastmod}</lastmod>\n{alt}  </url>\n'
+        f'  <url>\n    <loc>{abs_by_code[c]}</loc>\n    <lastmod>{lastmod[rel_by_code[c]]["date"]}</lastmod>\n{alt}  </url>\n'
         for c in CODES)
 
-lastmods = {"home": home_lastmod(), **{p["id"]: page_lastmod(p) for p in pages}}
-sitemap_urls = sm_entry({c: home_url(c) for c in CODES}, lastmods["home"])
+sitemap_urls = sm_entry({c: home_rel(c) for c in CODES}, {c: home_url(c) for c in CODES})
 for page in pages:
-    sitemap_urls += sm_entry({c: sub_abs(page["path"][c]) for c in CODES}, lastmods[page["id"]])
+    sitemap_urls += sm_entry({c: sub_rel(page["path"][c]) for c in CODES},
+                             {c: sub_abs(page["path"][c]) for c in CODES})
 (out_root / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -794,6 +815,10 @@ for code, dest, size in homes:
 print(f"build: {len(subs)} subpages ({len(pages)} × {len(CODES)} langs) written to dist/")
 print(f"build: reviews {'%d real' % n if n else 'placeholders'} · robots.txt + "
       f"sitemap.xml ({1+len(pages)} url-clusters) · {len(tmpl_keys)} i18n keys")
-print("build: sitemap lastmod · " + " · ".join(f"{d} ×{n}" for d, n in sorted(
-      __import__("collections").Counter(lastmods.values()).items(), reverse=True)))
+# freshness records of the pages built now (removed pages drop out), one per line for diffs
+fresh = {k: lastmod[k] for k in sorted(seen)}
+LASTMOD_FILE.write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, sort_keys=True)}"
+                                            for k, v in fresh.items()) + "\n}\n", encoding="utf-8")
+print("build: lastmod · " + " · ".join(f"{d} ×{n}" for d, n in sorted(
+      __import__("collections").Counter(v["date"] for v in fresh.values()).items(), reverse=True)))
 PY
