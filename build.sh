@@ -95,6 +95,13 @@ import html as H, json, pathlib, re, shutil, sys, urllib.parse, datetime, hashli
 
 template, distdir, tmp = sys.argv[1], sys.argv[2], sys.argv[3]
 SITE = "https://ingartstudio.es/"
+# Cloudflare Web Analytics (cookieless → no consent banner): visits, pages, referrers
+# (incl. chatgpt.com / perplexity.ai), countries. Does not count WhatsApp clicks. The token
+# is public by design (it ships in every page). Dashboard: Cloudflare → Web Analytics →
+# ingartstudio.es (account of the site maintainer, not the DNS account). "" disables it.
+CF_BEACON_TOKEN = "1b450add401b47569b74f260485ffebe"
+ANALYTICS = (f"<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+             f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>\n" if CF_BEACON_TOKEN else "")
 LANGS = [("es", "/"), ("en", "/en/"), ("ru", "/ru/")]   # order = priority; es is primary
 CODES = [c for c, _ in LANGS]
 
@@ -408,7 +415,7 @@ for code in CODES:
                       home_url(code), home_alts, "/img/SRC_HERO.webp", home_ld,
                       SITE + "img/og.jpg") + page
     doc = doc.replace("</style>", "</style>\n</head>\n<body>", 1)
-    doc = doc.rstrip() + "\n</body>\n</html>\n"
+    doc = doc.rstrip() + "\n" + ANALYTICS + "</body>\n</html>\n"
     dest = out_root / "index.html" if code == "es" else out_root / code / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc, encoding="utf-8")
@@ -712,7 +719,7 @@ for page in pages:
         head = head_common(code, page["title"][code], page["desc"][code], canon,
                            alt_pairs, preload, jsonld_tag(graph), og_url)
         doc = head + STYLE + "\n</head>\n<body>\n" + body
-        doc = doc.rstrip() + "\n</body>\n</html>\n"
+        doc = doc.rstrip() + "\n" + ANALYTICS + "</body>\n</html>\n"
         dest = out_root / path / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc, encoding="utf-8")

@@ -148,6 +148,10 @@ Contact-sheet trick to choose from many source photos:
   look fresh — change the text and the date follows; `make pages` builds before committing, so the file
   is committed with the content (CI warns if its own build rewrote it). A record without `hash` is a
   seed: the date is kept and the current content becomes its baseline.
+- **Analytics: Cloudflare Web Analytics** (cookieless, so no consent banner). `CF_BEACON_TOKEN` at the top of
+  build.sh adds one deferred beacon before `</body>` on every page (`""` turns it off). Shows visits, pages,
+  referrers (incl. AI assistants: chatgpt.com, perplexity.ai, gemini.google.com…) and countries in the
+  maintainer's Cloudflare account → Web Analytics → ingartstudio.es. It does not count WhatsApp clicks.
 - **IndexNow**: CI pings `api.indexnow.org` after deploy (key file in `static/`), so Bing/Yandex
   learn about updates immediately. Google/Bing verification files live in `static/`.
 - `/.well-known/agent.json` ([agent-json.com](https://agent-json.com/) discovery doc): generated in
