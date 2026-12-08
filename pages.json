@@ -1941,9 +1941,9 @@
     "ru": "Уроки керамики и декоративного искусства в Benicàssim | IngArt Studio"
    },
    "desc": {
-    "es": "Clases de cerámica, mosaico, pirografía y pintura con Inga Burina en su estudio de Benicàssim. Niños y adultos, desde cero. Grupos pequeños; fechas en WhatsApp.",
-    "en": "Pottery, ceramic, mosaic and painting classes with Inga Burina at her Benicàssim studio. Kids and adults, beginners welcome. Small groups; dates on WhatsApp.",
-    "ru": "Уроки керамики, мозаики, пирографии и живописи с Ингой Буриной в студии в Benicàssim. Дети и взрослые, с нуля. Маленькие группы; даты — в WhatsApp."
+    "es": "Clases de cerámica con Inga Burina en Benicàssim, todas las edades y desde cero. Clase suelta 35 €, grupos desde 25 €/persona; materiales y cocción incluidos.",
+    "en": "Pottery classes with Inga Burina in Benicàssim for all ages, beginners welcome. Single class 35 €, groups from 25 € per person; materials and firing included.",
+    "ru": "Уроки керамики с Ингой Буриной в Benicàssim для всех возрастов, с нуля. Разовое занятие 35 €, группы от 25 € с человека; материалы и обжиг включены."
    },
    "img_alt": {
     "es": "Clase de cerámica al aire libre con niños y adultos en el estudio de Inga Burina, Benicàssim",
@@ -1951,9 +1951,9 @@
     "ru": "Занятие по керамике на открытом воздухе с детьми и взрослыми в студии Инги Буриной, Benicàssim"
    },
    "snippet": {
-    "es": "En mi estudio de Benicàssim, Ingart Art House, imparto clases y talleres de cerámica y arte decorativo para niños y adultos, desde cero o con experiencia. Cada persona trabaja su propia pieza — de la idea a la forma cocida — con las mismas técnicas que uso en los encargos. Grupos pequeños; las próximas fechas, por WhatsApp.",
-    "en": "At my Benicàssim studio, Ingart Art House, I teach pottery, ceramic and decorative art classes for children and adults, beginners or experienced. Each person works on their own piece — from the idea to the fired form — with the same techniques I use in commissions. Small groups; ask me about the next dates on WhatsApp.",
-    "ru": "В моей студии в Benicàssim, Ingart Art House, я веду уроки керамики и декоративного искусства для детей и взрослых — с нуля или с опытом. Каждый работает над своей вещью — от идеи до обожжённой формы — теми же техниками, что я использую в заказах. Группы маленькие; ближайшие даты — в WhatsApp."
+    "es": "En mi estudio de Benicàssim, Ingart Art House, imparto clases de cerámica y arte decorativo para todas las edades — niños, jóvenes, adultos, grupos y familias —, desde cero o con experiencia. Cada persona trabaja su propia pieza, de la idea a la forma cocida. Una clase suelta de 1,5–2 horas cuesta 35 €, con materiales, esmaltes y cocción incluidos; los talleres para grupos, desde 25 € por persona. Fechas y reserva, por WhatsApp.",
+    "en": "At my Benicàssim studio, Ingart Art House, I teach pottery, ceramic and decorative art classes for all ages — children, teenagers, adults, groups and families — beginners or experienced. Each person works on their own piece, from the idea to the fired form. A single 1.5–2-hour class costs 35 €, with materials, glazes and firing included; group workshops start at 25 € per person. Dates and booking on WhatsApp.",
+    "ru": "В моей студии в Benicàssim, Ingart Art House, я веду уроки керамики и декоративного искусства для всех возрастов — дети, подростки, взрослые, группы и семьи, — с нуля или с опытом. Каждый работает над своей вещью — от идеи до обожжённой формы. Разовое занятие на 1,5–2 часа стоит 35 €, материалы, глазури и обжиг включены; групповые классы — от 25 € с человека. Даты и запись — в WhatsApp."
    },
    "facts": {
     "es": [
@@ -1967,18 +1967,22 @@
      ],
      [
       "Para quién",
-      "Niños y adultos, desde cero o con experiencia"
+      "Todas las edades: niños, jóvenes, adultos, grupos y familias; no hace falta experiencia"
      ],
      [
-      "Formato",
-      "Grupos pequeños · sesiones de hora y media"
+      "Duración",
+      "1,5–2 horas por clase"
+     ],
+     [
+      "Precio",
+      "Clase suelta 35 € · talleres para grupos desde 25 € por persona"
      ],
      [
       "Incluido",
       "Materiales, esmaltes y cocción de tus piezas"
      ],
      [
-      "Fechas, precio y reserva",
+      "Fechas y reserva",
       "Por WhatsApp"
      ]
     ],
@@ -1993,18 +1997,22 @@
      ],
      [
       "Who for",
-      "Children and adults, beginners or experienced"
+      "All ages: children, teenagers, adults, groups and families; no experience needed"
      ],
      [
-      "Format",
-      "Small groups · 1.5-hour sessions"
+      "Length",
+      "1.5–2 hours per class"
+     ],
+     [
+      "Price",
+      "Single class 35 € · group workshops from 25 € per person"
      ],
      [
       "Included",
       "Materials, glazes and firing of your pieces"
      ],
      [
-      "Dates, price and booking",
+      "Dates and booking",
       "On WhatsApp"
      ]
     ],
@@ -2019,36 +2027,245 @@
      ],
      [
       "Для кого",
-      "Дети и взрослые, с нуля или с опытом"
+      "Все возрасты: дети, подростки, взрослые, группы и семьи; опыт не нужен"
      ],
      [
-      "Формат",
-      "Маленькие группы · занятия по полтора часа"
+      "Длительность",
+      "1,5–2 часа за занятие"
+     ],
+     [
+      "Цена",
+      "Разовое занятие 35 € · групповые классы от 25 € с человека"
      ],
      [
       "Включено",
       "Материалы, глазури и обжиг ваших работ"
      ],
      [
-      "Даты, цена и запись",
+      "Даты и запись",
       "В WhatsApp"
      ]
     ]
    },
    "intro": {
     "es": [
-     "El estudio no es solo un taller de producción: también es un lugar para aprender. En grupos pequeños enseño a modelar, pintar y esmaltar cerámica, y a trabajar otras técnicas decorativas, a tu ritmo y según lo que quieras crear.",
-     "No hace falta experiencia previa. Empezamos por lo básico — el barro, la forma, el color — y avanzamos hasta que te llevas a casa tu propia pieza, cocida y terminada. También hay clases pensadas para niños."
+     "El estudio no es solo un taller de producción: también es un lugar para aprender. Enseño a modelar, pintar y esmaltar cerámica, y a trabajar otras técnicas decorativas, a tu ritmo y según lo que quieras crear.",
+     "No necesitas experiencia, solo ganas de crear. Empezamos por lo básico — el barro, la forma, el color — y avanzamos hasta que te llevas a casa tu propia pieza, cocida y terminada. También hay clases pensadas para niños."
     ],
     "en": [
-     "The studio is not only a production workshop: it is also a place to learn. In small groups I teach how to model, paint and glaze ceramics, and how to work other decorative techniques, at your own pace and according to what you want to create.",
-     "No previous experience is needed. We start from the basics — the clay, the form, the colour — and move on until you take home your own piece, fired and finished. There are also classes designed for children."
+     "The studio is not only a production workshop: it is also a place to learn. I teach how to model, paint and glaze ceramics, and how to work other decorative techniques, at your own pace and according to what you want to create.",
+     "You need no experience, just the wish to create. We start from the basics — the clay, the form, the colour — and move on until you take home your own piece, fired and finished. There are also classes designed for children."
     ],
     "ru": [
-     "Студия — не только производственная мастерская, но и место, где можно учиться. В маленьких группах я учу лепить, расписывать и глазуровать керамику, а также работать в других декоративных техниках — в вашем ритме и под то, что вы хотите создать.",
-     "Опыт не нужен. Начинаем с основ — глина, форма, цвет — и доходим до того, что вы забираете домой свою вещь, обожжённую и завершённую. Есть и занятия для детей."
+     "Студия — не только производственная мастерская, но и место, где можно учиться. Я учу лепить, расписывать и глазуровать керамику, а также работать в других декоративных техниках — в вашем ритме и под то, что вы хотите создать.",
+     "Опыт не нужен — только желание творить. Начинаем с основ — глина, форма, цвет — и доходим до того, что вы забираете домой свою вещь, обожжённую и завершённую. Есть и занятия для детей."
     ]
    },
+   "sections": [
+    {
+     "h2": {
+      "es": "Precios",
+      "en": "Prices",
+      "ru": "Цены"
+     },
+     "table": {
+      "es": [
+       [
+        "Clase suelta",
+        "1,5–2 horas",
+        "35 €"
+       ],
+       [
+        "Bono 4 clases",
+        "1,5–2 horas por clase",
+        "110 €"
+       ],
+       [
+        "Bono 8 clases",
+        "1,5–2 horas por clase",
+        "200 €"
+       ],
+       [
+        "Clase particular",
+        "1,5–2 horas, atención personalizada",
+        "50 €"
+       ],
+       [
+        "Taller Experience",
+        "Para grupos, familias, despedidas, empresas o celebraciones especiales",
+        "30 € por persona"
+       ],
+       [
+        "Taller privado / grupos",
+        "Según el número de participantes",
+        "desde 25 € por persona"
+       ]
+      ],
+      "en": [
+       [
+        "Single class",
+        "1.5–2 hours",
+        "35 €"
+       ],
+       [
+        "4-class pack",
+        "1.5–2 hours per class",
+        "110 €"
+       ],
+       [
+        "8-class pack",
+        "1.5–2 hours per class",
+        "200 €"
+       ],
+       [
+        "Private lesson",
+        "1.5–2 hours, personal attention",
+        "50 €"
+       ],
+       [
+        "Experience workshop",
+        "For groups, families, hen and stag parties, companies or special celebrations",
+        "30 € per person"
+       ],
+       [
+        "Private group workshop",
+        "Depending on the number of participants",
+        "from 25 € per person"
+       ]
+      ],
+      "ru": [
+       [
+        "Разовое занятие",
+        "1,5–2 часа",
+        "35 €"
+       ],
+       [
+        "Абонемент на 4 занятия",
+        "1,5–2 часа за занятие",
+        "110 €"
+       ],
+       [
+        "Абонемент на 8 занятий",
+        "1,5–2 часа за занятие",
+        "200 €"
+       ],
+       [
+        "Индивидуальное занятие",
+        "1,5–2 часа, персональное внимание",
+        "50 €"
+       ],
+       [
+        "Творческий класс для групп",
+        "Для групп, семей, друзей, компаний и особых праздников",
+        "30 € с человека"
+       ],
+       [
+        "Частный класс / группы",
+        "В зависимости от количества участников",
+        "от 25 € с человека"
+       ]
+      ]
+     },
+     "paras": {
+      "es": [
+       "Materiales, esmaltes y cocción incluidos en todas las modalidades. El precio incluye:"
+      ],
+      "en": [
+       "Materials, glazes and firing are included in every option. The price includes:"
+      ],
+      "ru": [
+       "Материалы, глазури и обжиг включены во все варианты. В цену входит:"
+      ]
+     },
+     "list": {
+      "es": [
+       "Arcilla de calidad",
+       "Esmaltes y engobes",
+       "Herramientas y materiales",
+       "Dos cocciones (bizcocho y esmalte)",
+       "Uso del estudio y hornos",
+       "Asesoramiento y guía durante todo el proceso"
+      ],
+      "en": [
+       "Quality clay",
+       "Glazes and engobes (coloured slips)",
+       "Tools and materials",
+       "Two firings (bisque and glaze)",
+       "Use of the studio and kilns",
+       "Advice and guidance throughout the process"
+      ],
+      "ru": [
+       "Качественная глина",
+       "Глазури и ангобы",
+       "Инструменты и материалы",
+       "Два обжига (бисквитный и глазурный)",
+       "Студия и печи",
+       "Помощь мастера на протяжении всего процесса"
+      ]
+     }
+    }
+   ],
+   "offers": [
+    {
+     "name": {
+      "es": "Clase suelta",
+      "en": "Single class",
+      "ru": "Разовое занятие"
+     },
+     "price": 35
+    },
+    {
+     "name": {
+      "es": "Bono 4 clases",
+      "en": "4-class pack",
+      "ru": "Абонемент на 4 занятия"
+     },
+     "price": 110
+    },
+    {
+     "name": {
+      "es": "Bono 8 clases",
+      "en": "8-class pack",
+      "ru": "Абонемент на 8 занятий"
+     },
+     "price": 200
+    },
+    {
+     "name": {
+      "es": "Clase particular",
+      "en": "Private lesson",
+      "ru": "Индивидуальное занятие"
+     },
+     "price": 50
+    },
+    {
+     "name": {
+      "es": "Taller Experience",
+      "en": "Experience workshop",
+      "ru": "Творческий класс для групп"
+     },
+     "price": 30,
+     "per": {
+      "es": "por persona",
+      "en": "per person",
+      "ru": "с человека"
+     }
+    },
+    {
+     "name": {
+      "es": "Taller privado / grupos",
+      "en": "Private group workshop",
+      "ru": "Частный класс / группы"
+     },
+     "price": 25,
+     "from": true,
+     "per": {
+      "es": "por persona",
+      "en": "per person",
+      "ru": "с человека"
+     }
+    }
+   ],
    "includes_title": {
     "es": "Qué se puede aprender",
     "en": "What you can learn",
@@ -2061,7 +2278,7 @@
      "Pirografía y pintura sobre madera",
      "Pintura mural y creación de cuadros",
      "Pintura sobre seda y ropa",
-     "Para niños y adultos · desde cero o con experiencia"
+     "Para todas las edades · desde cero o con experiencia"
     ],
     "en": [
      "Artistic ceramics course (modelling, hand-building, painting and glazing)",
@@ -2069,7 +2286,7 @@
      "Pyrography and painting on wood",
      "Wall painting and picture-making",
      "Painting on silk and clothing",
-     "For children and adults · from scratch or with experience"
+     "For all ages · from scratch or with experience"
     ],
     "ru": [
      "Курс художественной керамики (лепка, ручная формовка, роспись и глазурь)",
@@ -2077,7 +2294,7 @@
      "Пирография и роспись по дереву",
      "Настенная роспись и создание картин",
      "Роспись по шёлку и одежде",
-     "Для детей и взрослых · с нуля или с опытом"
+     "Для всех возрастов · с нуля или с опытом"
     ]
    },
    "gallery": [
@@ -2110,55 +2327,67 @@
     "es": [
      [
       "¿Necesito experiencia previa?",
-      "No. Las clases están pensadas para empezar desde cero; también para quien ya tiene práctica y quiere perfeccionar una técnica."
+      "No. No necesitas experiencia, solo ganas de crear: las clases están pensadas para empezar desde cero, y también para quien ya tiene práctica y quiere perfeccionar una técnica."
      ],
      [
-      "¿Hay clases para niños?",
-      "Sí. Trabajo con niños y con adultos; el enfoque y el ritmo se adaptan a cada grupo."
+      "¿Cuánto cuesta una clase?",
+      "Una clase suelta cuesta 35 €; el bono de 4 clases, 110 €, y el de 8 clases, 200 €. Una clase particular, con atención personalizada, cuesta 50 €."
      ],
      [
-      "¿Cuánto dura una clase y qué incluye?",
-      "Una sesión dura hora y media. Los materiales, los esmaltes y la cocción de tus piezas están incluidos."
+      "¿Cuánto dura una clase y qué incluye el precio?",
+      "Una clase dura de 1,5 a 2 horas. El precio incluye la arcilla, los esmaltes y engobes, las herramientas, las dos cocciones (bizcocho y esmalte), el uso del estudio y los hornos, y mi guía durante todo el proceso."
      ],
      [
-      "¿Cómo me apunto y cuánto cuesta?",
-      "Escríbeme por WhatsApp: te digo cuándo son las próximas clases, los horarios, el precio y las plazas disponibles. Los grupos son pequeños."
+      "¿Hay clases para niños, grupos o empresas?",
+      "Sí. Las clases son para todas las edades: niños, jóvenes y adultos. Para grupos, familias, despedidas, empresas o celebraciones está el Taller Experience, a 30 € por persona, y el taller privado, desde 25 € por persona según el número de participantes."
+     ],
+     [
+      "¿Cómo me apunto?",
+      "Escríbeme por WhatsApp: te digo cuándo son las próximas clases, los horarios y las plazas disponibles."
      ]
     ],
     "en": [
      [
       "Do I need previous experience?",
-      "No. The classes are designed to start from scratch; also for those who already have practice and want to refine a technique."
+      "No. You need no experience, just the wish to create: the classes are designed to start from scratch, and also for those who already have practice and want to refine a technique."
      ],
      [
-      "Are there classes for children?",
-      "Yes. I work with both children and adults; the approach and the pace adapt to each group."
+      "How much does a class cost?",
+      "A single class costs 35 €; a 4-class pack 110 € and an 8-class pack 200 €. A private lesson, with personal attention, costs 50 €."
      ],
      [
-      "How long is a class and what is included?",
-      "A session lasts an hour and a half. Materials, glazes and the firing of your pieces are included."
+      "How long is a class and what does the price include?",
+      "A class lasts 1.5 to 2 hours. The price includes the clay, glazes and engobes, tools, both firings (bisque and glaze), use of the studio and kilns, and my guidance throughout the process."
      ],
      [
-      "How do I sign up and how much does it cost?",
-      "Message me on WhatsApp: I'll tell you when the next classes are, the times, the price and the places available. Groups are small."
+      "Are there classes for children, groups or companies?",
+      "Yes. The classes are for all ages: children, teenagers and adults. For groups, families, hen and stag parties, companies or celebrations there is the Experience workshop at 30 € per person, and the private group workshop from 25 € per person, depending on the number of participants."
+     ],
+     [
+      "How do I sign up?",
+      "Message me on WhatsApp: I'll tell you when the next classes are, the times and the places available."
      ]
     ],
     "ru": [
      [
       "Нужен ли опыт?",
-      "Нет. Занятия рассчитаны на старт с нуля; подойдут и тем, у кого уже есть практика и кто хочет отточить технику."
+      "Нет. Опыт не нужен — только желание творить: занятия рассчитаны на старт с нуля, подойдут и тем, у кого уже есть практика и кто хочет отточить технику."
      ],
      [
-      "Есть ли занятия для детей?",
-      "Да. Работаю и с детьми, и со взрослыми; подход и темп подстраиваются под каждую группу."
+      "Сколько стоит занятие?",
+      "Разовое занятие — 35 €; абонемент на 4 занятия — 110 €, на 8 занятий — 200 €. Индивидуальное занятие с персональным вниманием — 50 €."
      ],
      [
-      "Сколько длится занятие и что входит?",
-      "Занятие длится полтора часа. Материалы, глазури и обжиг ваших работ включены."
+      "Сколько длится занятие и что входит в цену?",
+      "Занятие длится 1,5–2 часа. В цену входят глина, глазури и ангобы, инструменты, два обжига (бисквитный и глазурный), студия и печи и моя помощь на протяжении всего процесса."
      ],
      [
-      "Как записаться и сколько стоит?",
-      "Напишите мне в WhatsApp — расскажу, когда ближайшие занятия, время, цену и свободные места. Группы небольшие."
+      "Есть ли занятия для детей, групп и компаний?",
+      "Да. Занятия — для всех возрастов: детей, подростков и взрослых. Для групп, семей, друзей, компаний и праздников есть творческий класс — 30 € с человека — и частный класс для группы — от 25 € с человека, в зависимости от количества участников."
+     ],
+     [
+      "Как записаться?",
+      "Напишите мне в WhatsApp — расскажу, когда ближайшие занятия, время и свободные места."
      ]
     ]
    },

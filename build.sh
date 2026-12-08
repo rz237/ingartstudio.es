@@ -569,10 +569,16 @@ def prose_section(title, paras, code):
             f'    <div class="prose reveal">\n{ps}    </div>\n  </div></section>\n')
 
 def sections_html(page, code):
-    """Optional `sections`: [{h2, paras?, steps?, list?, link?}] — long-form service copy."""
+    """Optional `sections`: [{h2, table?, paras?, steps?, list?, link?}] — long-form service copy."""
     out = []
     for sec in page.get("sections") or []:
-        body = "".join(f'      <p>{esc(x)}</p>\n' for x in (sec.get("paras") or {}).get(code, []))
+        body = ""
+        if sec.get("table"):                 # price list: [name, note, price] rows
+            body += ('      <table class="details prices">\n'
+                     + "".join(f'        <tr><td><strong>{esc(n)}</strong><small>{esc(d)}</small></td>'
+                               f'<td>{esc(pr.replace(" €", chr(160) + "€"))}</td></tr>\n' for n, d, pr in sec["table"][code])
+                     + '      </table>\n')
+        body += "".join(f'      <p>{esc(x)}</p>\n' for x in (sec.get("paras") or {}).get(code, []))
         if sec.get("steps"):
             body += ('      <ol class="steps">\n'
                      + "".join(f'        <li>{esc(x)}</li>\n' for x in sec["steps"][code]) + '      </ol>\n')
@@ -665,13 +671,23 @@ def render_hub(page, code):
 RENDER = {"service": render_service, "project": render_project,
           "profile": render_profile, "hub": render_hub}
 
+def offer(o, code):
+    """`offers` item {name, price, from?, per?} → schema.org Offer (EUR; per = localized unit)."""
+    spec = {"@type": "UnitPriceSpecification", "priceCurrency": "EUR",
+            ("minPrice" if o.get("from") else "price"): o["price"],
+            "unitText": o["per"][code] if o.get("per") else None}
+    return {"@type": "Offer", "name": o["name"][code], "priceCurrency": "EUR",
+            "price": None if o.get("from") else o["price"],
+            "priceSpecification": spec if (o.get("from") or o.get("per")) else None}
+
 def page_entity(page, code, canon):
     k = page["kind"]
     if k == "service":
         return {"@type": "Service", "@id": canon + "#service", "name": page["h1"][code],
                 "serviceType": page.get("serviceType"), "provider": {"@id": SITE + "#studio"},
                 "areaServed": ["Benicàssim", "Castellón", "Comunitat Valenciana"],
-                "url": canon, "description": page["desc"][code], "inLanguage": code}
+                "url": canon, "description": page["desc"][code], "inLanguage": code,
+                "offers": [offer(o, code) for o in page.get("offers") or []] or None}
     if k == "project":
         aw = page.get("artwork", {})
         first = (page.get("gallery") or [{"img": page.get("img")}])[0]["img"]
